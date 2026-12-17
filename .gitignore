@@ -1,0 +1,33 @@
+# ---------- 构建产物 ----------
+target/
+
+# ---------- IDE ----------
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+
+# ---------- 日志 ----------
+*.log
+logs/
+
+# ---------- 本地环境 / 敏感配置 ----------
+.env
+.env.*
+application-local.yml
+application-local.properties
+
+# ---------- 运行 / 临时文件 ----------
+.screenshots/
+*.tmp
+*.temp
+*.bak
+
+# ---------- 操作系统 ----------
+.DS_Store
+Thumbs.db
+Desktop.ini

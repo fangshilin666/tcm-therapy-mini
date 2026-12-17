@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B4C9C">
+<title>岐黄堂 · 中医理疗预约</title>
+<style>
+/* ============ 基础变量 ============ */
+:root{
+  --navy:#061E38;
+  --blue:#0B4C9C;
+  --blue-bright:#1668E3;
+  --blue-soft:#E9F1FF;
+  --ink:#0A1A2F;
+  --muted:rgba(10,26,47,.56);
+  --faint:rgba(10,26,47,.36);
+  --line:rgba(10,26,47,.08);
+  --white:#fff;
+  --r-card:22px;
+  --r-btn:16px;
+  --shadow:0 14px 36px -22px rgba(6,42,78,.55);
+  --shadow-lift:0 22px 48px -26px rgba(6,42,78,.62);
+  --ease:cubic-bezier(.32,.72,0,1);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  background:#F1F5FB;
+  background-image:
+    radial-gradient(120% 70% at 50% -18%,#E6EFFF 0%,rgba(230,239,255,0) 62%),
+    radial-gradient(90% 50% at 100% 8%,rgba(22,104,227,.10) 0%,rgba(22,104,227,0) 55%),
+    radial-gradient(80% 46% at 0% 22%,rgba(11,76,156,.08) 0%,rgba(11,76,156,0) 58%);
+  background-attachment:fixed;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"tnum";
+}
+button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:0}
+input,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
+::selection{background:rgba(22,104,227,.16)}
+
+/* ============ 布局骨架 ============ */
+.app{width:100%;max-width:480px;margin:0 auto;padding:0 20px 132px;position:relative}
+
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;height:60px;
+  margin:0 -20px;padding:0 20px;
+  background:rgba(241,245,251,.72);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:.5px solid rgba(10,26,47,.06);
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{
+  width:28px;height:28px;border-radius:9px;flex:none;
+  display:grid;place-items:center;
+  background:linear-gradient(160deg,#1668E3,#0B4C9C 60%,#06325F);
+  color:#fff;font-family:var(--serif);font-size:15px;font-weight:600;
+  box-shadow:0 6px 14px -6px rgba(11,76,156,.9),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.brand-name{font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:.14em}
+.brand-sub{
+  font-size:9px;letter-spacing:.22em;color:var(--faint);
+  text-transform:uppercase;transform:translateY(1px);
+}
+.dot-live{width:6px;height:6px;border-radius:50%;background:#2BB673;box-shadow:0 0 0 3px rgba(43,182,115,.16);flex:none}
+.dot-live.off{background:#C7D2E0;box-shadow:0 0 0 3px rgba(199,210,224,.24)}
+
+.nav-btn{
+  display:flex;align-items:center;gap:7px;height:34px;padding:0 13px;
+  border-radius:999px;font-size:13px;font-weight:500;
+  background:rgba(255,255,255,.9);color:var(--blue);
+  box-shadow:0 6px 16px -12px rgba(6,42,78,.9),inset 0 0 0 .5px rgba(10,26,47,.06);
+  transition:transform .2s var(--ease);
+}
+.nav-btn:active{transform:scale(.95)}
+.nav-btn.solid{background:linear-gradient(180deg,#1668E3,#0B4C9C);color:#fff;box-shadow:0 10px 20px -12px rgba(11,76,156,.95)}
+
+/* ============ 标题 ============ */
+.page-head{padding:26px 2px 18px}
+.h1{
+  margin:0;font-size:32px;line-height:1.14;font-weight:700;letter-spacing:-.022em;
+}
+.h1 em{font-family:var(--serif);font-style:normal;letter-spacing:.02em}
+.sub{margin:7px 0 0;font-size:13px;color:var(--muted);letter-spacing:.01em}
+
+/* ============ 卡片 ============ */
+.card{
+  background:rgba(255,255,255,.92);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow),inset 0 0 0 .5px rgba(255,255,255,.9);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.block{margin-bottom:22px}
+.block-head{display:flex;align-items:baseline;gap:9px;margin:0 2px 11px}
+.eyebrow{
+  font-family:var(--serif);font-size:11px;color:var(--blue-bright);
+  letter-spacing:.16em;opacity:.85;
+}
+.block-head h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.block-head .hint{margin-left:auto;font-size:11.5px;color:var(--faint)}
+
+/* ============ Hero ============ */
+.hero{
+  position:relative;overflow:hidden;
+  border-radius:26px;padding:20px 22px 18px;margin-bottom:24px;
+  color:#fff;
+  background:linear-gradient(150deg,#0B4C9C 0%,#0A3F82 46%,#062A4E 100%);
+  box-shadow:0 24px 48px -28px rgba(6,42,78,.95),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.16) .6px,transparent .6px);
+  background-size:14px 14px;opacity:.5;
+  mask-image:linear-gradient(150deg,#000 10%,transparent 62%);
+  -webkit-mask-image:linear-gradient(150deg,#000 10%,transparent 62%);
+}
+.hero-glow{
+  position:absolute;width:220px;height:220px;right:-70px;top:-96px;border-radius:50%;
+  background:radial-gradient(circle,rgba(99,168,255,.55),rgba(99,168,255,0) 66%);
+  filter:blur(6px);
+}
+.hero-top{position:relative;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;letter-spacing:.06em}
+.hero-label{opacity:.72}
+.hero-date{opacity:.9;font-feature-settings:"tnum"}
+.hero-num{
+  position:relative;margin:9px 0 2px;
+  font-family:var(--serif);font-size:52px;line-height:1;font-weight:600;letter-spacing:-.02em;
+}
+.hero-num span{font-family:var(--font);font-size:13px;font-weight:400;letter-spacing:.04em;opacity:.72;margin-left:8px}
+.hero-foot{position:relative;display:flex;gap:14px;font-size:11.5px;opacity:.66;margin-top:12px}
+
+/* ============ 项目横滑 ============ */
+.item-scroll{
+  display:flex;gap:11px;overflow-x:auto;padding:2px 2px 6px;
+  scroll-snap-type:x mandatory;scrollbar-width:none;
+}
+.item-scroll::-webkit-scrollbar{display:none}
+.item{
+  scroll-snap-align:start;flex:0 0 158px;
+  padding:15px 15px 13px;border-radius:20px;text-align:left;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 12px 30px -24px rgba(6,42,78,.9),inset 0 0 0 .5px rgba(10,26,47,.055);
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease),background .2s;
+}
+.item:active{transform:scale(.976)}
+.item.on{
+  background:linear-gradient(165deg,#fff,#EAF2FF);
+  box-shadow:0 18px 40px -24px rgba(11,76,156,.95),inset 0 0 0 1.5px var(--blue-bright);
+  transform:translateY(-2px);
+}
+.item-name{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.item-meta{margin-top:5px;font-size:11.5px;color:var(--faint)}
+.item-price{
+  margin-top:11px;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--blue);
+  letter-spacing:-.01em;
+}
+.item-price i{font-family:var(--font);font-style:normal;font-size:11px;font-weight:500;color:var(--faint);margin-left:4px}
+
+/* ============ 胶囊选择 ============ */
+.chip-row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;padding:9px 15px;border-radius:999px;font-size:13px;font-weight:500;
+  color:var(--muted);background:rgba(255,255,255,.9);
+  box-shadow:inset 0 0 0 .5px rgba(10,26,47,.07);
+  transition:all .24s var(--ease);white-space:nowrap;
+}
+.chip:active{transform:scale(.96)}
+.chip.on{color:#fff;background:linear-gradient(180deg,#1668E3,#0B4C9C);box-shadow:0 10px 22px -14px rgba(11,76,156,.95)}
+.chip small{font-size:10.5px;opacity:.66;margin-left:5px}
+
+/* ============ 日期 ============ */
+.date-row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.date-row::-webkit-scrollbar{display:none}
+.date{
+  flex:none;width:56px;padding:10px 0 9px;border-radius:16px;text-align:center;
+  background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 .5px rgba(10,26,47,.07);
+  transition:all .24s var(--ease);
+}
+.date:active{transform:scale(.95)}
+.date b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;font-feature-settings:"tnum"}
+.date small{display:block;margin-top:2px;font-size:10.5px;color:var(--faint)}
+.date.on{background:linear-gradient(180deg,#1668E3,#0B4C9C);box-shadow:0 12px 24px -14px rgba(11,76,156,.95)}
+.date.on b,.date.on small{color:#fff}
+.date.on small{opacity:.78}
+
+/* ============ 号源 ============ */
+.slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slot{
+  position:relative;padding:13px 14px;border-radius:17px;text-align:left;
+  background:rgba(255,255,255,.94);
+  box-shadow:inset 0 0 0 .5px rgba(10,26,47,.07);
+  transition:all .26s var(--ease);
+}
+.slot-time{font-size:14px;font-weight:600;letter-spacing:.01em;font-feature-settings:"tnum"}
+.slot-who{margin-top:4px;font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot:not(:disabled):active{transform:scale(.97)}
+.slot.on{
+  background:linear-gradient(165deg,#1668E3,#0B4C9C);color:#fff;
+  box-shadow:0 16px 34px -18px rgba(11,76,156,.95);
+}
+.slot.on .slot-who{color:rgba(255,255,255,.72)}
+.slot.on::after{
+  content:"";position:absolute;right:12px;top:13px;width:6px;height:6px;border-radius:50%;
+  background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.22);
+  animation:pulse 2s var(--ease) infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(255,255,255,.18)}50%{box-shadow:0 0 0 7px rgba(255,255,255,.06)}}
+.slot:disabled{opacity:.44;cursor:not-allowed}
+.slot-state{
+  position:absolute;right:10px;bottom:11px;font-size:10px;letter-spacing:.04em;
+  color:var(--faint);
+}
+
+/* ============ 空态 ============ */
+.empty{
+  padding:34px 18px;text-align:center;border-radius:20px;
+  background:rgba(255,255,255,.62);
+  box-shadow:inset 0 0 0 .5px rgba(10,26,47,.06);
+}
+.empty b{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.empty span{font-size:12.5px;color:var(--faint);line-height:1.6}
+
+/* ============ 底部预约托盘 ============ */
+.tray{
+  position:fixed;left:50%;transform:translate(-50%,140%);
+  bottom:calc(84px + env(safe-area-inset-bottom));
+  width:min(440px,calc(100vw - 40px));z-index:45;
+  display:flex;align-items:center;gap:14px;padding:12px 12px 12px 18px;
+  border-radius:20px;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:saturate(180%) blur(22px);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);
+  box-shadow:0 26px 54px -26px rgba(6,42,78,.85),inset 0 0 0 .5px rgba(255,255,255,.9);
+  transition:transform .46s var(--ease),opacity .3s;
+  opacity:0;
+}
+.tray.on{transform:translate(-50%,0);opacity:1}
+.tray-info{min-width:0;flex:1}
+.tray-info b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray-info span{display:block;margin-top:2px;font-size:11.5px;color:var(--faint);font-feature-settings:"tnum"}
+
+/* ============ 按钮 ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:48px;padding:0 22px;border-radius:var(--r-btn);
+  font-size:15px;font-weight:600;letter-spacing:.01em;
+  transition:transform .2s var(--ease),opacity .2s;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{
+  color:#fff;background:linear-gradient(180deg,#1668E3,#0B4C9C);
+  box-shadow:0 16px 30px -18px rgba(11,76,156,.95);
+}
+.btn-primary:disabled{opacity:.4;box-shadow:none}
+.btn-ghost{color:var(--blue);background:rgba(11,76,156,.07)}
+.btn-sm{height:36px;padding:0 15px;border-radius:12px;font-size:13px;font-weight:600}
+.btn-block{width:100%}
+
+/* ============ 分段控件 ============ */
+.seg{
+  position:relative;display:flex;padding:4px;margin-bottom:18px;
+  border-radius:14px;background:rgba(10,26,47,.055);
+}
+.seg-pill{
+  position:absolute;top:4px;left:4px;height:calc(100% - 8px);
+  border-radius:11px;background:#fff;
+  box-shadow:0 4px 12px -4px rgba(6,42,78,.28);
+  transition:transform .4s var(--ease),width .4s var(--ease);
+}
+.seg button{
+  position:relative;z-index:1;flex:1;height:32px;font-size:12.5px;font-weight:500;color:var(--muted);
+  transition:color .2s;white-space:nowrap;
+}
+.seg button.on{color:var(--ink);font-weight:600}
+
+/* ============ 预约单 ============ */
+.appt{padding:16px 17px;margin-bottom:11px;border-radius:20px}
+.appt-top{display:flex;align-items:flex-start;gap:12px}
+.appt-date{
+  flex:none;width:52px;text-align:center;padding:7px 0 6px;border-radius:13px;
+  background:rgba(11,76,156,.07);
+}
+.appt-date b{display:block;font-family:var(--serif);font-size:19px;line-height:1;color:var(--blue);font-weight:600}
+.appt-date small{display:block;margin-top:3px;font-size:9.5px;color:var(--faint);letter-spacing:.04em}
+.appt-main{min-width:0;flex:1}
+.appt-title{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.appt-sub{margin-top:4px;font-size:12px;color:var(--muted);font-feature-settings:"tnum"}
+.appt-remark{
+  margin-top:9px;font-size:11.5px;color:var(--faint);line-height:1.55;
+  padding-left:9px;border-left:2px solid rgba(11,76,156,.16);
+}
+.appt-foot{display:flex;align-items:center;gap:10px;margin-top:13px;padding-top:12px;border-top:.5px solid var(--line)}
+.appt-foot .btn-sm{margin-left:auto}
+
+.pill{
+  display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:999px;
+  font-size:10.5px;font-weight:600;letter-spacing:.02em;white-space:nowrap;
+}
+.pill::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
+.pill.pending{color:#B26A00;background:rgba(255,168,0,.13)}
+.pill.confirmed{color:var(--blue-bright);background:rgba(22,104,227,.11)}
+.pill.completed{color:#1F8A54;background:rgba(43,182,115,.13)}
+.pill.cancelled{color:var(--faint);background:rgba(10,26,47,.06)}
+.pill.booked{color:var(--faint);background:rgba(10,26,47,.06)}
+.pill.available{color:#1F8A54;background:rgba(43,182,115,.13)}
+.pill.closed{color:#9AA6B6;background:rgba(10,26,47,.05)}
+
+/* ============ 个人 / 分组列表 ============ */
+.profile{padding:22px 20px;margin-bottom:18px;display:flex;align-items:center;gap:15px}
+.avatar-lg{
+  width:56px;height:56px;border-radius:19px;flex:none;display:grid;place-items:center;
+  font-family:var(--serif);font-size:23px;color:#fff;font-weight:600;
+  background:linear-gradient(155deg,#1668E3,#0B4C9C 62%,#062A4E);
+  box-shadow:0 16px 30px -18px rgba(11,76,156,.95),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.profile-meta{min-width:0;flex:1}
+.profile-meta b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.profile-meta span{display:block;margin-top:3px;font-size:12px;color:var(--faint)}
+
+.group{border-radius:20px;overflow:hidden;background:rgba(255,255,255,.92);box-shadow:var(--shadow),inset 0 0 0 .5px rgba(255,255,255,.9);margin-bottom:18px}
+.group-title{padding:15px 18px 8px;font-size:11.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.row{
+  display:flex;align-items:center;gap:12px;padding:14px 18px;position:relative;
+  font-size:14px;width:100%;text-align:left;
+}
+.row + .row::before{content:"";position:absolute;left:18px;right:0;top:0;height:.5px;background:var(--line)}
+.row .row-label{flex:1;min-width:0}
+.row .row-value{font-size:13px;color:var(--faint);font-feature-settings:"tnum"}
+.row-chevron{color:rgba(10,26,47,.22);flex:none}
+button.row:active{background:rgba(11,76,156,.04)}
+
+/* ============ 表单 ============ */
+.field{padding:13px 18px;position:relative}
+.field + .field::before{content:"";position:absolute;left:18px;right:0;top:0;height:.5px;background:var(--line)}
+.field label{display:block;font-size:11px;letter-spacing:.08em;color:var(--faint);margin-bottom:6px;text-transform:uppercase}
+.field input,.field textarea{
+  width:100%;border:0;background:none;outline:none;padding:0;
+  font-size:15.5px;font-weight:500;letter-spacing:-.01em;
+}
+.field input::placeholder,.field textarea::placeholder{color:rgba(10,26,47,.24);font-weight:400}
+.field textarea{resize:none;height:62px;line-height:1.5;font-weight:400}
+.field.side{display:flex;align-items:center;gap:12px}
+.field.side input{flex:1}
+.form-note{padding:0 18px 14px;font-size:11.5px;color:var(--faint);line-height:1.6}
+
+/* ============ 弹层 ============ */
+.sheet-layer{
+  position:fixed;inset:0;z-index:60;display:none;
+}
+.sheet-layer.show{display:block}
+.sheet-mask{
+  position:absolute;inset:0;background:rgba(6,20,40,.34);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;transition:opacity .32s var(--ease);
+}
+.sheet-layer.show .sheet-mask{opacity:1}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;
+  padding:8px 20px calc(22px + env(safe-area-inset-bottom));
+  border-radius:28px 28px 0 0;
+  background:rgba(250,252,255,.94);
+  backdrop-filter:saturate(180%) blur(24px);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);
+  box-shadow:0 -24px 60px -30px rgba(6,42,78,.75);
+  transform:translateY(102%);
+  transition:transform .48s var(--ease);
+  max-height:88vh;overflow-y:auto;
+}
+.sheet-layer.show .sheet{transform:translateY(0)}
+.grabber{width:38px;height:5px;border-radius:99px;background:rgba(10,26,47,.14);margin:6px auto 14px}
+.sheet h3{margin:0 0 3px;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.sheet .sheet-sub{margin:0 0 18px;font-size:12.5px;color:var(--faint)}
+.sheet-list{border-radius:18px;overflow:hidden;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 .5px rgba(10,26,47,.07);margin-bottom:16px}
+.sheet-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;position:relative;font-size:14px}
+.sheet-row + .sheet-row::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--line)}
+.sheet-row span{color:var(--faint);font-size:13px}
+.sheet-row b{font-weight:600;font-feature-settings:"tnum";text-align:right}
+.sheet-actions{display:flex;gap:10px;margin-top:6px}
+.sheet-actions .btn{flex:1}
+
+/* ============ Toast ============ */
+.toast{
+  position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));z-index:80;
+  transform:translate(-50%,18px);opacity:0;pointer-events:none;
+  max-width:min(360px,calc(100vw - 48px));
+  padding:12px 20px;border-radius:16px;
+  font-size:13.5px;line-height:1.45;text-align:center;color:#fff;
+  background:rgba(9,26,47,.92);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 20px 44px -22px rgba(6,42,78,.95);
+  transition:transform .38s var(--ease),opacity .3s;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast.ok{background:rgba(9,52,42,.94)}
+.toast.err{background:rgba(84,18,24,.94)}
+
+/* ============ Tab 栏 ============ */
+.tabbar{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  width:min(440px,calc(100vw - 32px));z-index:50;
+  display:flex;align-items:center;justify-content:space-around;
+  padding:8px 6px;border-radius:22px;
+  background:rgba(255,255,255,.84);
+  backdrop-filter:saturate(180%) blur(24px);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);
+  box-shadow:0 22px 46px -26px rgba(6,42,78,.75),inset 0 0 0 .5px rgba(255,255,255,.95);
+}
+.tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 0;border-radius:16px;color:rgba(10,26,47,.42);
+  transition:color .24s,transform .24s var(--ease);
+}
+.tab:active{transform:scale(.93)}
+.tab.on{color:var(--blue)}
+.tab span{font-size:10px;letter-spacing:.03em;font-weight:500}
+.tab svg{width:21px;height:21px;stroke-width:1.7;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+
+/* ============ 动效 ============ */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.reveal{animation:rise .58s var(--ease) both;animation-delay:calc(var(--d,0) * 55ms)}
+.app.no-anim .reveal{animation:none}
+.skeleton{color:transparent!important;background:linear-gradient(90deg,rgba(10,26,47,.055) 25%,rgba(10,26,47,.09) 50%,rgba(10,26,47,.055) 75%);background-size:200% 100%;animation:shimmer 1.3s infinite;border-radius:8px}
+@keyframes shimmer{from{background-position:180% 0}to{background-position:-20% 0}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">岐</div>
+      <div>
+        <div class="brand-name">岐黄堂</div>
+        <div class="brand-sub">Tcm Therapy</div>
+      </div>
+      <div class="dot-live off" id="live" title="连接状态"></div>
+    </div>
+    <button class="nav-btn" id="navAuth" data-act="navAuth">登录</button>
+  </header>
+  <main id="view"></main>
+</div>
+
+<nav class="tabbar" id="tabbar"></nav>
+<div class="tray" id="tray"></div>
+<div class="sheet-layer" id="sheetLayer"><div class="sheet-mask" data-act="closeSheet"></div><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- 基础配置 ---------------- */
+  var API = (location.protocol === 'file:') ? 'http://localhost:8080/api' : '/api';
+  var TOKEN_KEY = 'tcm_token';
+
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var view = $('#view'), tabbar = $('#tabbar'), tray = $('#tray'),
+      sheetLayer = $('#sheetLayer'), sheet = $('#sheet'), toastEl = $('#toast'), app = $('#app');
+
+  var STATUS = {
+    PENDING:   { label: '待确认', cls: 'pending' },
+    CONFIRMED: { label: '已确认', cls: 'confirmed' },
+    COMPLETED: { label: '已完成', cls: 'completed' },
+    CANCELLED: { label: '已取消', cls: 'cancelled' },
+    AVAILABLE: { label: '可约',   cls: 'available' },
+    BOOKED:    { label: '已约',   cls: 'booked' },
+    CLOSED:    { label: '停诊',   cls: 'closed' }
+  };
+  var WEEK = ['周日','周一','周二','周三','周四','周五','周六'];
+
+  /* ---------------- 状态 ---------------- */
+  var state = {
+    token: localStorage.getItem(TOKEN_KEY) || '',
+    user: null,
+    tab: 'book',
+    items: [],
+    therapists: [],
+    date: isoDate(new Date()),
+    therapistId: null,
+    slots: [],
+    slotsLoading: true,
+    itemId: null,
+    slotId: null,
+    myStatus: '',
+    mine: [],
+    mineLoading: false,
+    adminForm: { therapistId: null, workDate: isoDate(new Date()), start: '09:00', end: '10:00', apptId: '' },
+    adminSlots: [],
+    authForm: { phone: '', password: '', nickname: '', mode: 'login' },
+    animate: true,
+    online: false
+  };
+
+  /* ---------------- 工具 ---------------- */
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function isoDate(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function hhmm(t){ return t ? String(t).slice(0, 5) : ''; }
+  function weekdayOf(iso){
+    var p = iso.split('-');
+    return WEEK[new Date(+p[0], +p[1] - 1, +p[2]).getDay()];
+  }
+  function money(v){ return v == null ? '--' : Number(v).toFixed(0); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+    });
+  }
+  function todayIso(){ return isoDate(new Date()); }
+
+  /* ---------------- 请求 ---------------- */
+  function request(path, opts){
+    opts = opts || {};
+    var method = opts.method || 'GET';
+    var headers = {};
+    if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
+    if (opts.auth !== false && state.token) headers['Authorization'] = 'Bearer ' + state.token;
+
+    return fetch(API + path, {
+      method: method,
+      headers: headers,
+      body: opts.body === undefined ? undefined : JSON.stringify(opts.body)
+    }).catch(function(){
+      setOnline(false);
+      throw { code: -1, message: '连不上后端（' + API + '），请确认服务已启动' };
+    }).then(function(res){
+      setOnline(true);
+      return res.text().then(function(text){
+        var data = null;
+        if (text) { try { data = JSON.parse(text); } catch (e) { data = null; } }
+
+        if (res.status === 401) {
+          signOut(false);
+          throw { code: 401, message: (data && data.message) || '登录已失效，请重新登录' };
+        }
+        if (!res.ok) {
+          throw { code: res.status, message: (data && data.message) || ('HTTP ' + res.status) };
+        }
+        if (data && data.code !== 200) {
+          throw { code: data.code, message: data.message || '请求失败' };
+        }
+        return data ? data.data : null;
+      });
+    });
+  }
+
+  function setOnline(v){
+    state.online = v;
+    var el = $('#live');
+    if (el) el.className = 'dot-live' + (v ? '' : ' off');
+  }
+
+  /* ---------------- 反馈 ---------------- */
+  var toastTimer;
+  function toast(msg, kind){
+    toastEl.textContent = msg;
+    toastEl.className = 'toast show' + (kind ? ' ' + kind : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.className = 'toast'; }, 2600);
+  }
+
+  /* ---------------- 会话 ---------------- */
+  function saveSession(vo){
+    state.token = vo.token;
+    state.user = { userId: vo.userId, phone: vo.phone, nickname: vo.nickname, role: vo.role };
+    localStorage.setItem(TOKEN_KEY, vo.token);
+    renderTabbar();
+    renderNav();
+  }
+  function signOut(notify){
+    state.token = '';
+    state.user = null;
+    localStorage.removeItem(TOKEN_KEY);
+    if (state.tab === 'admin') state.tab = 'book';
+    renderTabbar();
+    renderNav();
+    render();
+    if (notify) toast('已退出登录');
+  }
+
+  /* ---------------- 弹层 ---------------- */
+  function openSheet(html){
+    sheet.innerHTML = html;
+    sheetLayer.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet(){
+    sheetLayer.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  /* ---------------- Tab 栏 ---------------- */
+  var TABS = [
+    { key: 'book',  label: '预约',   icon: '<path d="M7 3v3M17 3v3M3.5 9.5h17M5 6h14a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 19 21H5a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 5 6Z"/><path d="M8.5 14h2M13.5 14h2M8.5 17.5h2M13.5 17.5h2"/>' },
+    { key: 'mine',  label: '我的预约', icon: '<path d="M4 6.5h16M4 12h16M4 17.5h10"/><circle cx="18" cy="17.5" r="2.5"/>' },
+    { key: 'me',    label: '我的',   icon: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.4-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/>' },
+    { key: 'admin', label: '管理',   icon: '<path d="M12 3.5 20 7v5.4c0 4.4-3.2 7.4-8 8.1-4.8-.7-8-3.7-8-8.1V7l8-3.5Z"/><path d="M9.2 12.2l2 2 3.6-3.8"/>', adminOnly: true }
+  ];
+  function renderTabbar(){
+    tabbar.innerHTML = TABS.filter(function(t){
+      return !t.adminOnly || (state.user && state.user.role === 'ADMIN');
+    }).map(function(t){
+      return '<button class="tab' + (state.tab === t.key ? ' on' : '') + '" data-act="tab" data-key="' + t.key + '">' +
+        '<svg viewBox="0 0 24 24">' + t.icon + '</svg><span>' + t.label + '</span></button>';
+    }).join('');
+  }
+  function renderNav(){
+    var btn = $('#navAuth');
+    if (state.user) {
+      btn.className = 'nav-btn';
+      btn.textContent = (state.user.nickname || state.user.phone) + (state.user.role === 'ADMIN' ? ' · 管理' : '');
+    } else {
+      btn.className = 'nav-btn solid';
+      btn.textContent = '登录 / 注册';
+    }
+  }
+
+  /* ---------------- 渲染总入口 ---------------- */
+  var RENDER = {
+    book: renderBook,
+    mine: renderMine,
+    me: renderMe,
+    admin: renderAdmin
+  };
+  function render(animate){
+    if (animate) state.animate = true;
+    app.className = 'app' + (state.animate ? '' : ' no-anim');
+    view.innerHTML = (RENDER[state.tab] || renderBook)();
+    renderTabbar();
+    renderNav();
+    renderTray();
+    state.animate = false;
+  }
+  function reveal(d){ return 'reveal" style="--d:' + d; }
+
+  /* ================= 预约页 ================= */
+  function renderBook(){
+    if (!state.user) return gateHtml();
+
+    var d = state.date;
+    var avail = state.slots.filter(function(s){ return s.status === 'AVAILABLE'; }).length;
+
+    var hero =
+      '<div class="hero ' + reveal(1) + '">' +
+        '<div class="hero-glow"></div>' +
+        '<div class="hero-top"><span class="hero-label">' + esc(weekdayOf(d)) + '可约</span>' +
+          '<span class="hero-date">' + d.slice(5).replace('-', ' / ') + '</span></div>' +
+        '<div class="hero-num">' + (state.slotsLoading ? '—' : avail) + '<span>个号源</span></div>' +
+        '<div class="hero-foot"><span>' + state.therapists.length + ' 位理疗师</span>' +
+          '<span>' + state.items.length + ' 个理疗项目</span></div>' +
+      '</div>';
+
+    var itemsHtml = state.items.length ? state.items.map(function(it){
+      return '<button class="item' + (state.itemId === it.id ? ' on' : '') + '" data-act="pickItem" data-id="' + it.id + '">' +
+        '<div class="item-name">' + esc(it.name) + '</div>' +
+        '<div class="item-meta">' + it.durationMinutes + ' 分钟 · 古法理疗</div>' +
+        '<div class="item-price">¥' + money(it.price) + '<i>/ 次</i></div>' +
+      '</button>';
+    }).join('') : '<div class="empty"><b>暂无上架项目</b><span>请先在管理台准备项目数据</span></div>';
+
+    var chipsHtml = '<button class="chip' + (state.therapistId == null ? ' on' : '') + '" data-act="pickTherapist" data-id="">全部理疗师</button>' +
+      state.therapists.map(function(t){
+        return '<button class="chip' + (state.therapistId === t.id ? ' on' : '') + '" data-act="pickTherapist" data-id="' + t.id + '">' +
+          esc(t.name) + '<small>' + esc(t.title || '') + '</small></button>';
+      }).join('');
+
+    var datesHtml = datePills();
+
+    var slotsHtml;
+    if (state.slotsLoading) {
+      slotsHtml = '<div class="slot-grid">' +
+        '<div class="slot skeleton">&nbsp;<br>&nbsp;</div>'.repeat(4) + '</div>';
+    } else if (!state.slots.length) {
+      slotsHtml = '<div class="empty"><b>这一天没有排班</b><span>换个日期，或在「管理」里新增一个排班号源</span></div>';
+    } else {
+      slotsHtml = '<div class="slot-grid">' + state.slots.map(function(s){
+        var who = therapistName(s.therapistId);
+        var disabled = s.status !== 'AVAILABLE';
+        return '<button class="slot' + (state.slotId === s.id ? ' on' : '') + '" ' +
+          (disabled ? 'disabled' : '') + ' data-act="pickSlot" data-id="' + s.id + '">' +
+          '<div class="slot-time">' + hhmm(s.startTime) + ' – ' + hhmm(s.endTime) + '</div>' +
+          '<div class="slot-who">' + esc(who) + '</div>' +
+          (disabled ? '<div class="slot-state">' + (STATUS[s.status] || {}).label + '</div>' : '') +
+        '</button>';
+      }).join('') + '</div>';
+    }
+
+    return '<div class="page-head ' + reveal(0) + '">' +
+        '<h1 class="h1">预约<em>理疗</em></h1>' +
+        '<p class="sub">选项目 · 选理疗师 · 锁定时段，到店即做</p>' +
+      '</div>' +
+      hero +
+      '<section class="block ' + reveal(2) + '">' +
+        '<div class="block-head"><span class="eyebrow">01</span><h2>选择项目</h2>' +
+          '<span class="hint">' + (state.itemId ? '已选' : '左右滑动') + '</span></div>' +
+        '<div class="item-scroll">' + itemsHtml + '</div>' +
+      '</section>' +
+      '<section class="block ' + reveal(3) + '">' +
+        '<div class="block-head"><span class="eyebrow">02</span><h2>选择理疗师</h2></div>' +
+        '<div class="chip-row">' + chipsHtml + '</div>' +
+      '</section>' +
+      '<section class="block ' + reveal(4) + '">' +
+        '<div class="block-head"><span class="eyebrow">03</span><h2>选择时段</h2>' +
+          '<span class="hint">' + (state.slotsLoading ? '加载中' : state.slots.length + ' 个排班') + '</span></div>' +
+        '<div class="date-row">' + datesHtml + '</div>' +
+        '<div style="height:12px"></div>' + slotsHtml +
+      '</section>';
+  }
+
+  function gateHtml(){
+    var rows = [
+      ['01', '挑选理疗项目', '推拿 · 艾灸 · 拔罐 · 刮痧'],
+      ['02', '选理疗师与时段', '号源实时锁定，先到先得'],
+      ['03', '到店即做', '支持取消，取消后释放号源']
+    ];
+    return '<div class="page-head ' + reveal(0) + '">' +
+        '<h1 class="h1">预约<em>理疗</em></h1>' +
+        '<p class="sub">岐黄堂 · 古法理疗，按时段锁号</p>' +
+      '</div>' +
+      '<div class="hero ' + reveal(1) + '">' +
+        '<div class="hero-glow"></div>' +
+        '<div class="hero-top"><span class="hero-label">会员专属</span><span class="hero-date">TCM THERAPY</span></div>' +
+        '<div class="hero-num" style="font-size:30px;line-height:1.3;letter-spacing:0">登录后<br>开始预约</div>' +
+        '<div class="hero-foot"><span>号源数据需登录后加载</span></div>' +
+      '</div>' +
+      '<div class="group ' + reveal(2) + '">' +
+        rows.map(function(r){
+          return '<div class="row"><span class="eyebrow" style="width:22px">' + r[0] + '</span>' +
+            '<span class="row-label" style="font-size:14px;font-weight:600">' + r[1] + '</span>' +
+            '<span class="row-value" style="font-size:11.5px">' + r[2] + '</span></div>';
+        }).join('') +
+      '</div>' +
+      '<button class="btn btn-primary btn-block ' + reveal(3) + '" data-act="navAuth">登录 / 注册</button>' +
+      '<p class="sub" style="text-align:center;margin-top:18px;font-size:11.5px">演示管理员：13800000000 / admin123</p>';
+  }
+
+  function datePills(){
+    var out = [], base = new Date();
+    for (var i = 0; i < 7; i++) {
+      var dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+      var iso = isoDate(dt);
+      var label = i === 0 ? '今天' : (i === 1 ? '明天' : WEEK[dt.getDay()]);
+      out.push('<button class="date' + (state.date === iso ? ' on' : '') + '" data-act="pickDate" data-date="' + iso + '">' +
+        '<b>' + pad(dt.getMonth() + 1) + '/' + pad(dt.getDate()) + '</b>' +
+        '<small>' + label + '</small></button>');
+    }
+    return out.join('');
+  }
+
+  function therapistName(id){
+    var hit = state.therapists.filter(function(t){ return t.id === id; })[0];
+    return hit ? hit.name + ' · ' + (hit.title || '理疗师') : '理疗师 #' + id;
+  }
+  function itemOf(id){
+    return state.items.filter(function(i){ return i.id === id; })[0] || null;
+  }
+
+  function renderTray(){
+    var slot = state.slots.filter(function(s){ return s.id === state.slotId; })[0];
+    var item = itemOf(state.itemId);
+    if (state.tab !== 'book' || !slot || !item) {
+      tray.className = 'tray';
+      tray.innerHTML = '';
+      return;
+    }
+    tray.className = 'tray on';
+    tray.innerHTML =
+      '<div class="tray-info">' +
+        '<b>' + esc(item.name) + '</b>' +
+        '<span>' + esc(therapistName(slot.therapistId).split(' · ')[0]) + ' · ' +
+          hhmm(slot.startTime) + '–' + hhmm(slot.endTime) + ' · ¥' + money(item.price) + '</span>' +
+      '</div>' +
+      '<button class="btn btn-primary" data-act="openBooking">确认预约</button>';
+  }
+
+  /* ================= 我的预约 ================= */
+  function renderMine(){
+    if (!state.user) return loginPrompt('登录后查看你的预约单');
+
+    var filters = [
+      { k: '', l: '全部' }, { k: 'PENDING', l: '待确认' }, { k: 'CONFIRMED', l: '已确认' },
+      { k: 'COMPLETED', l: '已完成' }, { k: 'CANCELLED', l: '已取消' }
+    ];
+    var idx = Math.max(0, filters.map(function(f){ return f.k; }).indexOf(state.myStatus));
+    var seg = '<div class="seg">' +
+      '<div class="seg-pill" style="width:calc((100% - 8px) / ' + filters.length + ');transform:translateX(calc(' + idx + ' * 100%))"></div>' +
+      filters.map(function(f){
+        return '<button class="' + (state.myStatus === f.k ? 'on' : '') + '" data-act="mineFilter" data-status="' + f.k + '">' + f.l + '</button>';
+      }).join('') + '</div>';
+
+    var list;
+    if (state.mineLoading) {
+      list = '<div class="card appt skeleton">&nbsp;<br>&nbsp;<br>&nbsp;</div>'.repeat(2);
+    } else if (!state.mine.length) {
+      list = '<div class="empty"><b>暂无预约单</b><span>去「预约」页挑一个合适的时段</span></div>';
+    } else {
+      list = state.mine.map(function(a){
+        var st = STATUS[a.status] || { label: a.status, cls: 'cancelled' };
+        var item = itemOf(a.itemId);
+        var dt = String(a.appointDate || '');
+        return '<article class="card appt">' +
+          '<div class="appt-top">' +
+            '<div class="appt-date"><b>' + (dt.slice(8) || '--') + '</b><small>' + (dt.slice(5, 7) || '') + ' 月</small></div>' +
+            '<div class="appt-main">' +
+              '<div class="appt-title">' + esc(item ? item.name : '理疗项目 #' + a.itemId) + '</div>' +
+              '<div class="appt-sub">' + esc(therapistName(a.therapistId)) + '</div>' +
+              '<div class="appt-sub">' + dt + ' · ' + hhmm(a.startTime) + '–' + hhmm(a.endTime) + '</div>' +
+              (a.remark ? '<div class="appt-remark">' + esc(a.remark) + '</div>' : '') +
+            '</div>' +
+            '<span class="pill ' + st.cls + '">' + st.label + '</span>' +
+          '</div>' +
+          '<div class="appt-foot">' +
+            '<span class="appt-sub">单号 #' + a.id + '</span>' +
+            (a.status === 'PENDING'
+              ? '<button class="btn btn-ghost btn-sm" data-act="cancelAppt" data-id="' + a.id + '">取消预约</button>'
+              : '') +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    return '<div class="page-head ' + reveal(0) + '">' +
+        '<h1 class="h1">我的<em>预约</em></h1>' +
+        '<p class="sub">待确认 → 已确认 → 已完成，取消会释放号源</p>' +
+      '</div>' + seg + list;
+  }
+
+  /* ================= 我的 ================= */
+  function renderMe(){
+    if (!state.user) {
+      var f = state.authForm, isReg = f.mode === 'register';
+      return '<div class="page-head ' + reveal(0) + '">' +
+          '<h1 class="h1">欢迎<em>回来</em></h1>' +
+          '<p class="sub">手机号登录，或注册一个新的会员账号</p>' +
+        '</div>' +
+        '<div class="group ' + reveal(1) + '">' +
+          '<div class="field"><label>手机号</label>' +
+            '<input id="authPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" value="' + esc(f.phone) + '"></div>' +
+          '<div class="field"><label>密码</label>' +
+            '<input id="authPass" type="password" maxlength="32" placeholder="6–32 位密码" value="' + esc(f.password) + '"></div>' +
+          (isReg ? '<div class="field"><label>昵称（可选）</label>' +
+            '<input id="authNick" maxlength="50" placeholder="怎么称呼你" value="' + esc(f.nickname) + '"></div>' : '') +
+        '</div>' +
+        '<button class="btn btn-primary btn-block" data-act="submitAuth">' + (isReg ? '注册并登录' : '登录') + '</button>' +
+        '<div style="text-align:center;margin-top:16px">' +
+          '<button class="nav-btn" data-act="toggleAuth" style="height:34px">' +
+            (isReg ? '已有账号，去登录' : '没有账号？立即注册') + '</button>' +
+        '</div>' +
+        '<p class="sub" style="text-align:center;margin-top:22px;font-size:11.5px">演示管理员：13800000000 / admin123</p>' +
+        endpointsGroup();
+    }
+
+    var u = state.user;
+    var roleLabel = u.role === 'ADMIN' ? '管理员' : '会员';
+    return '<div class="page-head ' + reveal(0) + '">' +
+        '<h1 class="h1">我的</h1>' +
+        '<p class="sub">账号信息与接口调试入口</p>' +
+      '</div>' +
+      '<div class="card profile ' + reveal(1) + '">' +
+        '<div class="avatar-lg">' + esc((u.nickname || u.phone || 'U').slice(0, 1)) + '</div>' +
+        '<div class="profile-meta"><b>' + esc(u.nickname || '未设置昵称') + '</b>' +
+          '<span>' + esc(u.phone || '') + ' · ' + roleLabel + '</span></div>' +
+        '<span class="pill confirmed">' + roleLabel + '</span>' +
+      '</div>' +
+      '<div class="group ' + reveal(2) + '">' +
+        '<button class="row" data-act="refreshMe"><span class="row-label">刷新账号信息</span>' +
+          '<span class="row-value">GET /auth/me</span></button>' +
+        '<button class="row" data-act="goMine"><span class="row-label">我的预约单</span>' +
+          '<span class="row-value">' + state.mine.length + ' 条</span></button>' +
+        (u.role === 'ADMIN' ? '<button class="row" data-act="tab" data-key="admin"><span class="row-label">管理台</span>' +
+          '<span class="row-value">排班 / 确认 / 完成</span></button>' : '') +
+        '<button class="row" data-act="logout"><span class="row-label" style="color:#C0392B">退出登录</span></button>' +
+      '</div>' +
+      endpointsGroup();
+  }
+
+  function endpointsGroup(){
+    var rows = [
+      ['POST', '/auth/register', '手机号注册'],
+      ['POST', '/auth/login', '登录拿 token'],
+      ['GET', '/auth/me', '当前用户'],
+      ['GET', '/items', '上架理疗项目'],
+      ['GET', '/therapists', '在职理疗师'],
+      ['GET', '/schedules', '号源列表'],
+      ['POST', '/appointments', '预约锁号'],
+      ['GET', '/appointments/my', '我的预约'],
+      ['POST', '/appointments/{id}/cancel', '取消并释放号源'],
+      ['POST', '/admin/schedules', '新增排班'],
+      ['POST', '/admin/appointments/{id}/confirm', '确认预约'],
+      ['POST', '/admin/appointments/{id}/complete', '完成预约']
+    ];
+    return '<div class="group">' +
+      '<div class="group-title">接口覆盖 · 12 / 12</div>' +
+      rows.map(function(r){
+        return '<div class="row" style="padding-top:11px;padding-bottom:11px">' +
+          '<span class="pill ' + (r[0] === 'GET' ? 'confirmed' : 'pending') + '" style="width:52px;justify-content:center">' + r[0] + '</span>' +
+          '<span class="row-label" style="font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">' + esc(r[1]) + '</span>' +
+          '<span class="row-value" style="font-size:11px">' + r[2] + '</span></div>';
+      }).join('') + '</div>';
+  }
+
+  /* ================= 管理台 ================= */
+  function renderAdmin(){
+    if (!state.user) return loginPrompt('管理台需要 ADMIN 账号登录');
+    if (state.user.role !== 'ADMIN') {
+      return '<div class="page-head ' + reveal(0) + '"><h1 class="h1">管理台</h1></div>' +
+        '<div class="empty"><b>无权限</b><span>当前账号是会员，请用 13800000000 / admin123 登录</span></div>';
+    }
+
+    var f = state.adminForm;
+    var chips = state.therapists.map(function(t){
+      return '<button class="chip' + (f.therapistId === t.id ? ' on' : '') + '" data-act="adminTherapist" data-id="' + t.id + '">' +
+        esc(t.name) + '<small>' + esc(t.title || '') + '</small></button>';
+    }).join('');
+
+    var slotsHtml = state.adminSlots.length ? state.adminSlots.map(function(s){
+      var st = STATUS[s.status] || { label: s.status, cls: 'closed' };
+      return '<div class="row" style="padding-top:12px;padding-bottom:12px">' +
+        '<span class="row-label" style="font-size:13px">' + esc(therapistName(s.therapistId)) + '</span>' +
+        '<span class="row-value" style="font-size:12px">' + s.workDate + ' ' + hhmm(s.startTime) + '–' + hhmm(s.endTime) + '</span>' +
+        '<span class="pill ' + st.cls + '">' + st.label + '</span></div>';
+    }).join('') : '<div class="form-note">暂无排班数据</div>';
+
+    return '<div class="page-head ' + reveal(0) + '">' +
+        '<h1 class="h1">管理<em>台</em></h1>' +
+        '<p class="sub">排班投放、预约确认、订单完成</p>' +
+      '</div>' +
+      '<section class="block ' + reveal(1) + '">' +
+        '<div class="block-head"><span class="eyebrow">A</span><h2>新增排班号源</h2></div>' +
+        '<div class="card" style="padding:16px 0 4px">' +
+          '<div style="padding:0 18px 12px"><div class="chip-row">' + chips + '</div></div>' +
+          '<div class="field"><label>排班日期</label>' +
+            '<input id="adDate" type="date" min="' + todayIso() + '" value="' + esc(f.workDate) + '"></div>' +
+          '<div class="field side"><label style="margin:0;width:64px">开始</label>' +
+            '<input id="adStart" type="time" value="' + esc(f.start) + '">' +
+            '<label style="margin:0;width:44px;text-align:right">结束</label>' +
+            '<input id="adEnd" type="time" value="' + esc(f.end) + '"></div>' +
+          '<div class="form-note">同一理疗师同一天同一开始时间只能有一个号源（数据库唯一索引兜底）</div>' +
+        '</div>' +
+        '<div style="height:12px"></div>' +
+        '<button class="btn btn-primary btn-block" data-act="addSchedule">投放号源</button>' +
+      '</section>' +
+      '<section class="block ' + reveal(2) + '">' +
+        '<div class="block-head"><span class="eyebrow">B</span><h2>预约单流转</h2>' +
+          '<span class="hint">先确认，再完成</span></div>' +
+        '<div class="group" style="margin-bottom:12px">' +
+          '<div class="field side"><label style="margin:0;width:76px">预约单号</label>' +
+            '<input id="adApptId" type="number" min="1" placeholder="例如 12" value="' + esc(f.apptId) + '"></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:10px">' +
+          '<button class="btn btn-primary" style="flex:1" data-act="adminConfirm">确认预约</button>' +
+          '<button class="btn btn-ghost" style="flex:1" data-act="adminComplete">标记完成</button>' +
+        '</div>' +
+      '</section>' +
+      '<section class="block ' + reveal(3) + '">' +
+        '<div class="block-head"><span class="eyebrow">C</span><h2>号源总览</h2>' +
+          '<span class="hint">' + state.adminSlots.length + ' 条</span></div>' +
+        '<div class="group">' + slotsHtml + '</div>' +
+        '<button class="btn btn-ghost btn-block" data-act="adminRefresh">刷新号源</button>' +
+      '</section>';
+  }
+
+  function loginPrompt(msg){
+    return '<div class="page-head ' + reveal(0) + '"><h1 class="h1">未登录</h1>' +
+      '<p class="sub">' + esc(msg) + '</p></div>' +
+      '<div class="empty"><b>需要登录</b><span>点击右上角「登录 / 注册」继续</span></div>' +
+      '<div style="height:16px"></div>' +
+      '<button class="btn btn-primary btn-block" data-act="navAuth">去登录</button>';
+  }
+
+  /* ================= 数据加载 ================= */
+  function loadSlots(pickBestDate){
+    state.slotsLoading = true;
+    render();
+    var q = [];
+    if (state.therapistId) q.push('therapistId=' + state.therapistId);
+    q.push('date=' + state.date);
+
+    return request('/schedules?' + q.join('&')).then(function(list){
+      state.slots = list || [];
+      state.slotsLoading = false;
+
+      var hasAvail = state.slots.some(function(s){ return s.status === 'AVAILABLE'; });
+      if (pickBestDate && !hasAvail) {
+        return request('/schedules' + (state.therapistId ? '?therapistId=' + state.therapistId : '')).then(function(all){
+          var next = (all || []).filter(function(s){
+            return s.status === 'AVAILABLE' && s.workDate >= todayIso();
+          })[0];
+          if (next && next.workDate !== state.date) {
+            state.date = next.workDate;
+            return loadSlots(false);
+          }
+          render();
+        });
+      }
+      render();
+    }).catch(function(e){
+      state.slots = [];
+      state.slotsLoading = false;
+      render();
+      toast(e.message, 'err');
+    });
+  }
+
+  function loadMine(){
+    if (!state.user) { render(); return; }
+    state.mineLoading = true;
+    render();
+    var q = state.myStatus ? '?status=' + state.myStatus : '';
+    request('/appointments/my' + q).then(function(list){
+      state.mine = list || [];
+      state.mineLoading = false;
+      render();
+    }).catch(function(e){
+      state.mineLoading = false;
+      render();
+      toast(e.message, 'err');
+    });
+  }
+
+  function loadAdminSlots(){
+    request('/schedules').then(function(list){
+      state.adminSlots = (list || []).filter(function(s){ return s.workDate >= todayIso(); }).slice(0, 12);
+      render();
+    }).catch(function(e){ toast(e.message, 'err'); });
+  }
+
+  /* ================= 预约弹层 ================= */
+  function openBookingSheet(){
+    var slot = state.slots.filter(function(s){ return s.id === state.slotId; })[0];
+    var item = itemOf(state.itemId);
+    if (!slot || !item) { toast('请先选择项目和时段'); return; }
+
+    openSheet(
+      '<div class="grabber"></div>' +
+      '<h3>确认预约</h3>' +
+      '<p class="sheet-sub">提交后号源立即锁定，15 分钟内到店确认即可</p>' +
+      '<div class="sheet-list">' +
+        '<div class="sheet-row"><span>理疗项目</span><b>' + esc(item.name) + '</b></div>' +
+        '<div class="sheet-row"><span>理疗师</span><b>' + esc(therapistName(slot.therapistId)) + '</b></div>' +
+        '<div class="sheet-row"><span>时段</span><b>' + slot.workDate + ' ' + hhmm(slot.startTime) + '–' + hhmm(slot.endTime) + '</b></div>' +
+        '<div class="sheet-row"><span>时长 · 价格</span><b>' + item.durationMinutes + ' 分钟 · ¥' + money(item.price) + '</b></div>' +
+      '</div>' +
+      '<div class="group" style="margin-bottom:16px"><div class="field">' +
+        '<label>备注（可选）</label>' +
+        '<textarea id="bkRemark" maxlength="500" placeholder="例如：肩颈酸痛，希望手法轻一些"></textarea>' +
+      '</div></div>' +
+      '<div class="sheet-actions">' +
+        '<button class="btn btn-ghost" data-act="closeSheet">再想想</button>' +
+        '<button class="btn btn-primary" data-act="submitBooking" data-id="' + slot.id + '">确认预约</button>' +
+      '</div>'
+    );
+  }
+
+  async function submitBooking(scheduleId){
+    var remarkEl = $('#bkRemark');
+    var body = { scheduleId: Number(scheduleId), itemId: Number(state.itemId) };
+    if (remarkEl && remarkEl.value.trim()) body.remark = remarkEl.value.trim();
+
+    try {
+      await request('/appointments', { method: 'POST', body: body });
+      closeSheet();
+      state.slotId = null;
+      toast('预约成功，已锁定该时段', 'ok');
+      state.tab = 'mine';
+      state.myStatus = '';
+      loadMine();
+      loadSlots(false);
+    } catch (e) {
+      toast(e.message, 'err');
+      if (e.code === 409) loadSlots(false);
+    }
+  }
+
+  /* ================= 登录 / 注册 ================= */
+  async function submitAuth(){
+    var phone = ($('#authPhone') || {}).value || '';
+    var password = ($('#authPass') || {}).value || '';
+    var nickname = ($('#authNick') || {}).value || '';
+    state.authForm.phone = phone;
+    state.authForm.password = password;
+    state.authForm.nickname = nickname;
+
+    if (!/^1[3-9]\d{9}$/.test(phone)) { toast('请输入正确的手机号', 'err'); return; }
+    if (password.length < 6) { toast('密码至少 6 位', 'err'); return; }
+
+    var isReg = state.authForm.mode === 'register';
+    var url = isReg ? '/auth/register' : '/auth/login';
+    var payload = isReg
+      ? { phone: phone, password: password, nickname: nickname || undefined }
+      : { phone: phone, password: password };
+
+    try {
+      var vo = await request(url, { method: 'POST', body: payload, auth: false });
+      saveSession(vo);
+      state.authForm = { phone: '', password: '', nickname: '', mode: 'login' };
+      toast(isReg ? '注册成功，已登录' : '登录成功', 'ok');
+      state.mineLoading = true;
+      render();
+      loadMine();
+      try {
+        await loadCatalog();
+        await loadSlots(true);
+      } catch (e) {
+        toast(e.message, 'err');
+      }
+    } catch (e) {
+      toast(e.message, 'err');
+    }
+  }
+
+  /* ================= 事件 ================= */
+  document.addEventListener('click', async function(ev){
+    var el = ev.target.closest('[data-act]');
+    if (!el) return;
+    var act = el.dataset.act;
+
+    switch (act) {
+      case 'tab':
+        if (el.dataset.key === 'admin' && (!state.user || state.user.role !== 'ADMIN')) {
+          toast('需要管理员账号', 'err');
+        }
+        state.tab = el.dataset.key;
+        render(true);
+        if (state.tab === 'mine') loadMine();
+        if (state.tab === 'admin') loadAdminSlots();
+        break;
+
+      case 'navAuth':
+        state.tab = state.user ? 'me' : 'me';
+        render(true);
+        break;
+
+      case 'pickItem':
+        state.itemId = Number(el.dataset.id);
+        render();
+        break;
+
+      case 'pickTherapist':
+        state.therapistId = el.dataset.id ? Number(el.dataset.id) : null;
+        state.slotId = null;
+        loadSlots(false);
+        break;
+
+      case 'pickDate':
+        state.date = el.dataset.date;
+        state.slotId = null;
+        loadSlots(false);
+        break;
+
+      case 'pickSlot':
+        state.slotId = Number(el.dataset.id);
+        if (!state.itemId && state.items.length) state.itemId = state.items[0].id;
+        render();
+        break;
+
+      case 'openBooking': openBookingSheet(); break;
+      case 'closeSheet': closeSheet(); break;
+      case 'submitBooking': submitBooking(el.dataset.id); break;
+
+      case 'mineFilter':
+        state.myStatus = el.dataset.status;
+        loadMine();
+        break;
+
+      case 'cancelAppt': {
+        var id = el.dataset.id;
+        el.disabled = true;
+        try {
+          await request('/appointments/' + id + '/cancel', { method: 'POST' });
+          toast('已取消，号源已释放', 'ok');
+          loadMine();
+          loadSlots(false);
+        } catch (e) {
+          el.disabled = false;
+          toast(e.message, 'err');
+        }
+        break;
+      }
+
+      case 'toggleAuth':
+        state.authForm.mode = state.authForm.mode === 'register' ? 'login' : 'register';
+        render();
+        break;
+
+      case 'submitAuth': submitAuth(); break;
+
+      case 'refreshMe':
+        try {
+          var me = await request('/auth/me');
+          state.user = { userId: me.id, phone: me.phone, nickname: me.nickname, role: me.role };
+          renderNav(); render();
+          toast('已刷新', 'ok');
+        } catch (e) { toast(e.message, 'err'); }
+        break;
+
+      case 'goMine':
+        state.tab = 'mine';
+        render(true);
+        loadMine();
+        break;
+
+      case 'logout':
+        signOut(true);
+        state.tab = 'me';
+        render(true);
+        break;
+
+      case 'adminTherapist':
+        state.adminForm.therapistId = Number(el.dataset.id);
+        syncAdminForm();
+        render();
+        break;
+
+      case 'addSchedule': {
+        syncAdminForm();
+        var f = state.adminForm;
+        if (!f.therapistId) { toast('请先选择理疗师', 'err'); break; }
+        if (!f.workDate || !f.start || !f.end) { toast('请填完整的日期和时间', 'err'); break; }
+        try {
+          var s = await request('/admin/schedules', {
+            method: 'POST',
+            body: {
+              therapistId: Number(f.therapistId),
+              workDate: f.workDate,
+              startTime: f.start + ':00',
+              endTime: f.end + ':00'
+            }
+          });
+          toast('号源已投放：' + s.workDate + ' ' + hhmm(s.startTime), 'ok');
+          loadAdminSlots();
+          loadSlots(false);
+        } catch (e) { toast(e.message, 'err'); }
+        break;
+      }
+
+      case 'adminConfirm':
+      case 'adminComplete': {
+        syncAdminForm();
+        var apptId = state.adminForm.apptId;
+        if (!apptId) { toast('请输入预约单号', 'err'); break; }
+        var path = act === 'adminConfirm'
+          ? '/admin/appointments/' + apptId + '/confirm'
+          : '/admin/appointments/' + apptId + '/complete';
+        try {
+          var appt = await request(path, { method: 'POST' });
+          toast('预约 #' + appt.id + ' 已' + (act === 'adminConfirm' ? '确认' : '完成'), 'ok');
+          loadAdminSlots();
+          if (state.tab === 'mine') loadMine();
+        } catch (e) { toast(e.message, 'err'); }
+        break;
+      }
+
+      case 'adminRefresh': loadAdminSlots(); break;
+    }
+  });
+
+  function syncAdminForm(){
+    var d = $('#adDate'), s = $('#adStart'), e = $('#adEnd'), a = $('#adApptId');
+    if (d) state.adminForm.workDate = d.value;
+    if (s) state.adminForm.start = s.value;
+    if (e) state.adminForm.end = e.value;
+    if (a) state.adminForm.apptId = a.value;
+  }
+
+  document.addEventListener('input', function(ev){
+    var id = ev.target.id;
+    if (id === 'authPhone') state.authForm.phone = ev.target.value;
+    if (id === 'authPass') state.authForm.password = ev.target.value;
+    if (id === 'authNick') state.authForm.nickname = ev.target.value;
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape') closeSheet();
+  });
+
+  /* ================= 启动 ================= */
+  function loadCatalog(){
+    return Promise.all([request('/items'), request('/therapists')]).then(function(r){
+      state.items = r[0] || [];
+      state.therapists = r[1] || [];
+      render();
+    });
+  }
+
+  async function boot(){
+    state.slotsLoading = false;
+    render(true);
+
+    if (!state.token) return;
+
+    try {
+      var me = await request('/auth/me');
+      state.user = { userId: me.id, phone: me.phone, nickname: me.nickname, role: me.role };
+      renderTabbar();
+      renderNav();
+      state.slotsLoading = true;
+      render();
+      await loadCatalog();
+      await loadSlots(true);
+    } catch (e) {
+      // 401 已由 request 内部执行 signOut
+      if (e.code !== 401) toast(e.message, 'err');
+      state.slotsLoading = false;
+      render(true);
+    }
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
